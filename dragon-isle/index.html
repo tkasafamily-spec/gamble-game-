@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body><title>Dragon Isle 3D</title>
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dragon Isle"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#2a1650"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"></head><body><title>Dragon Isle 3D</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="claude:search" content="A colourful 3D dragon island game. Hatch, breed and collect more than 1,000 kinds of dragons rated 1 to 5 stars, walk around your island in first person, and win islands on a 60-island world map by beating their dragon teams. Islands you own can be visited to open treasure chests and pick berries. Every dragon kind has its own colours, patterns and spikes, and hybrid dragons can use a special move for each of their elements in battle. Like a dragon-collecting pet game with island battles.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -7,11 +7,11 @@
 <style>
 :root{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0}
+html,body{height:100%;margin:0}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{-webkit-touch-callout:none;background:#8ad6ff;color:#2a1b47;font:16px/1.4 Fredoka,"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 #app{position:relative;height:100%;overflow:hidden;touch-action:manipulation}button,select{touch-action:manipulation}
-#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
-#hud{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:8px;padding:10px max(5vw,16px,env(safe-area-inset-right,0px)) 10px max(5vw,16px,env(safe-area-inset-left,0px));pointer-events:none;--claude-color:#fff;--claude-background:rgba(30,16,70,.74);--claude-radius:999px;--claude-height:42px;--claude-font-family:Fredoka,system-ui,sans-serif}
+#c{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+#hud{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) max(5vw,16px,env(safe-area-inset-right,0px)) 10px max(5vw,16px,env(safe-area-inset-left,0px));pointer-events:none;--claude-color:#fff;--claude-background:rgba(30,16,70,.74);--claude-radius:999px;--claude-height:42px;--claude-font-family:Fredoka,system-ui,sans-serif}
 #hud>*{pointer-events:auto}
 .chip{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 15px 0 6px;border-radius:999px;background:rgba(30,16,70,.76);border:2px solid rgba(255,255,255,.24);color:#fff;font-weight:700;font-size:19px;flex:none}
 .chip svg{width:32px;height:32px;flex:none}
@@ -34,8 +34,8 @@ body{-webkit-touch-callout:none;background:#8ad6ff;color:#2a1b47;font:16px/1.4 F
 #hatchui p{margin:0;font-size:19px;font-weight:600;text-shadow:0 2px 0 #4a1fa0}
 .go{pointer-events:auto;margin-top:8px;border:0;border-radius:20px;background:#ffc83d;color:#2a1b47;font:inherit;font-weight:700;font-size:21px;min-height:56px;padding:10px 28px;cursor:pointer;box-shadow:inset 0 -6px 0 #e08e00,0 6px 20px rgba(0,0,0,.3)}
 .go:active{transform:translateY(2px)}
-#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:7}
-#load{position:absolute;inset:0;z-index:9;display:grid;place-items:center;text-align:center;background:#2a1650;color:#fff;transition:opacity .7s;padding:16px}
+#flash{position:absolute;top:0;right:0;bottom:0;left:0;background:#fff;opacity:0;pointer-events:none;z-index:7}
+#load{position:absolute;top:0;right:0;bottom:0;left:0;z-index:9;display:grid;place-items:center;text-align:center;background:#2a1650;color:#fff;transition:opacity .7s;padding:16px}
 #load h2{margin:0 0 6px;font-size:44px;line-height:1.05}
 #load p{margin:0;font-size:18px;opacity:.9}
 .float{position:absolute;z-index:6;pointer-events:none;font-weight:700;font-size:26px;color:#fff;text-shadow:0 3px 0 #2a1b47,2px 0 0 #2a1b47,-2px 0 0 #2a1b47,0 -2px 0 #2a1b47;transform:translate(-50%,-50%);animation:rise 1.4s ease-out forwards;white-space:nowrap}
@@ -61,7 +61,7 @@ body{-webkit-touch-callout:none;background:#8ad6ff;color:#2a1b47;font:16px/1.4 F
 #card dt{color:#6a5a8a}#card dd{margin:0;font-weight:600}
 #cnote{margin:6px 0 12px;font-size:15px;font-weight:600;color:var(--c,#7b4ee8)}
 #cfight{width:100%;margin:0;background:#ff5a2a;color:#fff;box-shadow:inset 0 -6px 0 #c23a10,0 6px 16px rgba(0,0,0,.2)}
-#bui{position:absolute;inset:0;z-index:5;pointer-events:none}
+#bui{position:absolute;top:0;right:0;bottom:0;left:0;z-index:5;pointer-events:none}
 #bui .bars,#bui .moves{pointer-events:auto}
 .bars{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;max-width:760px;margin:0 auto}
 .bar{background:rgba(30,16,70,.84);color:#fff;border-radius:18px;padding:8px 12px;border:2px solid rgba(255,255,255,.22)}
@@ -79,7 +79,7 @@ body{-webkit-touch-callout:none;background:#8ad6ff;color:#2a1b47;font:16px/1.4 F
 .bite{background:#f2601f}.blast{background:#d6331b}.snack{background:#1c9c4a}.run{background:#5b6b8f}
 .mv.off{opacity:.45}
 #app.inbattle #msg{top:calc(112px + env(safe-area-inset-top,0px))}
-#result{position:absolute;inset:0;z-index:9;display:grid;place-items:center;background:rgba(20,10,50,.5);padding:16px;text-align:center;color:#fff}
+#result{position:absolute;top:0;right:0;bottom:0;left:0;z-index:9;display:grid;place-items:center;background:rgba(20,10,50,.5);padding:16px;text-align:center;color:#fff}
 .rbox{background:rgba(30,16,70,.93);border:3px solid rgba(255,255,255,.25);border-radius:30px;padding:22px 26px;max-width:420px}
 #rh{margin:0;font-size:clamp(40px,9vw,60px);line-height:1.05;text-shadow:0 4px 0 #4a1fa0}
 #rp{margin:8px 0 6px;font-size:19px;font-weight:600}
@@ -89,7 +89,7 @@ body{-webkit-touch-callout:none;background:#8ad6ff;color:#2a1b47;font:16px/1.4 F
 #cambtn{position:absolute;z-index:5;right:max(27px,calc(env(safe-area-inset-right,0px) + 11px));bottom:calc(202px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;border:3px solid #fff;background:#7b4ee8;display:grid;place-items:center;cursor:pointer;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25),0 5px 14px rgba(0,0,0,.28);padding:0}
 #cambtn svg{width:28px;height:28px}#cambtn.on{background:#2a7ee6}
 #cambtn:focus-visible{outline:3px solid #fff;outline-offset:3px}
-#tab{position:absolute;inset:0;z-index:12;background:linear-gradient(#3a1f7a,#1e0f45);color:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#tab{position:absolute;top:0;right:0;bottom:0;left:0;z-index:12;background:linear-gradient(#3a1f7a,#1e0f45);color:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .tin{max-width:1000px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .th{display:flex;align-items:center;gap:12px;justify-content:space-between}
 .th h2{margin:0;font-size:36px;line-height:1.05}.th p{margin:4px 0 0;font-size:15px;opacity:.85}
@@ -108,14 +108,14 @@ body{-webkit-touch-callout:none;background:#8ad6ff;color:#2a1b47;font:16px/1.4 F
 .shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
 .ecard{background:rgba(255,255,255,.1);border-radius:22px;padding:14px;text-align:center;border:2px solid rgba(255,255,255,.18)}
 .eggpic{width:80px;height:102px;margin:4px auto 8px;border-radius:50% 50% 46% 46%/58% 58% 42% 42%;box-shadow:inset -8px -10px 0 rgba(0,0,0,.16),inset 6px 8px 0 rgba(255,255,255,.35)}
-.ecard b{display:block;font-size:20px}.ecard small{display:block;font-size:14px;opacity:.85;margin:2px 0 10px}
+.eggimg{display:block;width:128px;height:140px;object-fit:contain;margin:0 auto 6px;filter:drop-shadow(0 8px 6px rgba(0,0,0,.35))}.ecard b{display:block;font-size:20px}.ecard small{display:block;font-size:14px;opacity:.85;margin:2px 0 10px}
 .buy{min-height:48px;padding:8px 18px;border:0;border-radius:16px;background:#ffc83d;color:#2a1b47;font:inherit;font-weight:700;font-size:17px;cursor:pointer;box-shadow:inset 0 -5px 0 #e08e00}
 .buy:active,.pk:active,.dc:active{transform:translateY(2px)}
 h3.sec{font-size:23px;margin:24px 0 4px}p.sub{margin:0 0 12px;opacity:.88;font-size:15px}
 .pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-bottom:14px}
 .pk b{font-size:14px;line-height:1.15;overflow-wrap:anywhere}.pk.on{outline:4px solid #ffc83d;outline-offset:2px}
 #breedgo{width:100%;max-width:380px}
-#sheet{position:absolute;inset:0;z-index:13;background:rgba(10,5,30,.62);display:grid;place-items:center;padding:16px}
+#sheet{position:absolute;top:0;right:0;bottom:0;left:0;z-index:13;background:rgba(10,5,30,.62);display:grid;place-items:center;padding:16px}
 .sh{position:relative;width:min(430px,100%);max-height:100%;overflow-y:auto;background:#fff;color:#2a1b47;border-radius:28px;padding:18px 18px 20px;border:5px solid var(--rc);text-align:center}
 .sh img{width:min(250px,68%,30vh);aspect-ratio:1;display:block;margin:0 auto;border-radius:20px;background:radial-gradient(circle at 50% 60%,#f2ecff,#fff 70%)}
 .sh h3{margin:4px 0 0;font-size:30px;line-height:1.1}.sh .st{font-size:clamp(26px,5vh,36px);color:#f5a800;letter-spacing:3px;line-height:1.2}
@@ -135,13 +135,15 @@ h3.sec{font-size:23px;margin:24px 0 4px}p.sub{margin:0 0 12px;opacity:.88;font-s
 .pager{display:flex;align-items:center;justify-content:center;gap:12px;margin:16px 0 4px}.pager button{min-height:46px;padding:6px 16px;border-radius:14px;border:0;background:#ffc83d;color:#2a1b47;font:inherit;font-weight:700;font-size:16px;cursor:pointer}.pager button.off{opacity:.4}.pager span{font-weight:600}
 #walkbtn{position:absolute;z-index:5;right:max(27px,calc(env(safe-area-inset-right,0px) + 11px));bottom:calc(270px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;border:3px solid #fff;background:#1c9c4a;display:grid;place-items:center;cursor:pointer;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25),0 5px 14px rgba(0,0,0,.28);padding:0}
 #walkbtn svg{width:30px;height:30px}#walkbtn:focus-visible,#walkx:focus-visible{outline:3px solid #fff;outline-offset:3px}
-#walkui{position:absolute;inset:0;z-index:5;pointer-events:none}#walkui>*{pointer-events:auto}
+#walkui{position:absolute;top:0;right:0;bottom:0;left:0;z-index:5;pointer-events:none}#walkui>*{pointer-events:auto}
 #joy{position:absolute;left:max(24px,calc(env(safe-area-inset-left,0px) + 16px));bottom:calc(28px + env(safe-area-inset-bottom,0px));width:136px;height:136px;border-radius:50%;background:rgba(30,16,70,.32);border:3px solid rgba(255,255,255,.6);touch-action:none;cursor:grab}
 #joy i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 3px 8px rgba(0,0,0,.3)}
 #walkx{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(40px + env(safe-area-inset-bottom,0px));min-height:54px;padding:8px 20px;border:0;border-radius:18px;background:#ffc83d;color:#2a1b47;font:inherit;font-weight:700;font-size:17px;cursor:pointer;box-shadow:inset 0 -5px 0 #e08e00,0 5px 14px rgba(0,0,0,.25)}
 #cvisit{width:100%;margin:0 0 8px;background:#1c9c4a;color:#fff;box-shadow:inset 0 -6px 0 #0f6e32}
 .go2{display:block;margin:10px auto 0;min-height:46px;padding:6px 18px;border:2px solid rgba(255,255,255,.5);border-radius:16px;background:transparent;color:#fff;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
 @media(max-width:520px){#walkbtn{bottom:calc(240px + env(safe-area-inset-bottom,0px));right:max(22px,calc(env(safe-area-inset-right,0px) + 6px));width:52px;height:52px}#joy{width:124px;height:124px}}
+@media(max-height:500px) and (min-width:560px){#mapbtn{bottom:calc(14px + env(safe-area-inset-bottom,0px));width:70px;height:70px;font-size:13px}#mapbtn svg{width:28px;height:28px}#cambtn{bottom:calc(96px + env(safe-area-inset-bottom,0px));right:max(23px,calc(env(safe-area-inset-right,0px) + 7px));width:52px;height:52px}#walkbtn{bottom:calc(158px + env(safe-area-inset-bottom,0px));right:max(23px,calc(env(safe-area-inset-right,0px) + 7px));width:52px;height:52px}
+ .grid{grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:10px}.dc img,.dc .ph{max-height:96px}.dc b{font-size:15px}.dc .st{font-size:16px}.th h2{font-size:28px}.tabs{margin-top:8px}#joy{width:118px;height:118px}#walkx{bottom:calc(20px + env(safe-area-inset-bottom,0px))}}
 [hidden]{display:none!important}
 @media(max-width:520px){.b{width:62px;min-height:66px;font-size:13px}.b svg{width:26px;height:26px}#dock{gap:5px;padding:6px}.chip{font-size:17px;height:40px;padding-right:12px}.chip svg{width:28px;height:28px}#lvbar{width:44px}#hud{gap:6px}}
 @media(max-width:380px){.b{width:56px}#lvtxt small{display:none}}
@@ -196,7 +198,7 @@ h3.sec{font-size:23px;margin:24px 0 4px}p.sub{margin:0 0 12px;opacity:.88;font-s
  <div id="tbody"></div>
 </div></section>
 <div id="sheet" hidden><div class="sh"><button class="x" id="shx" aria-label="Close">×</button><div id="shbody"></div></div></div>
-<div id="hatchui" hidden><h1 id="hh">Tap the egg!</h1><div id="hst"></div><p id="hp">Tap it three times to crack it open</p><button class="go" id="hgo" hidden>Take Ember home</button></div>
+<div id="hatchui" hidden><h1 id="hh">Tap the egg!</h1><div id="hst"></div><p id="hp">Tap it to crack it open</p><button class="go" id="hgo" hidden>Take Ember home</button></div>
 <div id="flash"></div>
 <div id="load"><div><h2>Dragon Isle</h2><p id="loadt">Building your island…</p></div></div>
 </div>
@@ -302,6 +304,8 @@ function loadState(d){let s=null;try{s=JSON.parse(localStorage.getItem(KEY)||'nu
 /* ---------- sound ---------- */
 let AC=null;
 function audio(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}
+let unlocked=false;const unlock=()=>{audio();if(!AC)return;if(AC.state!=='running')AC.resume().catch(()=>{});if(!unlocked){try{const b=AC.createBuffer(1,1,22050),sn=AC.createBufferSource();sn.buffer=b;sn.connect(AC.destination);sn.start(0);unlocked=true}catch(e){}}};
+['touchend','click','keydown'].forEach(ev=>addEventListener(ev,unlock,{passive:true}));document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AC&&AC.state!=='running')AC.resume().catch(()=>{})});
 function tone(f,d,type,v,when,f2){if(!AC)return;const t=AC.currentTime+(when||0),o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v||.06,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.05)}
 function noise(d,v,f0,f1,type,when){if(!AC)return;const t=AC.currentTime+(when||0),n=AC.sampleRate*d|0,b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;const s=AC.createBufferSource();s.buffer=b;const f=AC.createBiquadFilter();f.type=type||'lowpass';f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+d);const g=AC.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f).connect(g).connect(AC.destination);s.start(t)}
 function sfx(k){try{if(!AC)return;if(AC.state==='suspended')AC.resume();({
@@ -345,7 +349,8 @@ const mobile=matchMedia('(pointer:coarse)').matches;
 const canvas=$('#c');
 let rend;try{rend=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'})}catch(e){$('#loadt').textContent='This device could not start 3D graphics.';return}
 canvas.addEventListener('webglcontextlost',e=>e.preventDefault());canvas.addEventListener('webglcontextrestored',()=>location.reload());
-rend.setPixelRatio(Math.min(2,devicePixelRatio||1));
+const PRMAX=()=>Math.max(Math.min(1,devicePixelRatio||1),Math.min(2,devicePixelRatio||1,Math.sqrt(3.6e6/Math.max(1,(canvas.clientWidth||innerWidth)*(canvas.clientHeight||innerHeight)))));let PR=PRMAX();rend.setPixelRatio(PR);
+const PRMIN=Math.min(1,devicePixelRatio||1),QA={n:0,s:0,good:0};
 rend.outputEncoding=THREE.sRGBEncoding;rend.toneMapping=THREE.ACESFilmicToneMapping;rend.toneMappingExposure=.92;
 rend.shadowMap.enabled=true;rend.shadowMap.type=THREE.PCFSoftShadowMap;
 
@@ -505,16 +510,26 @@ const PLOTS=[];
 /* nest and egg */
 const eggPts=[];for(let i=0;i<=28;i++){const a=i/28*Math.PI,y=-Math.cos(a)*1.15;eggPts.push(new THREE.Vector2(Math.max(.002,Math.sin(a)*.86*(1-.13*y/1.15)),y))}
 const eggGeo=new THREE.LatheGeometry(eggPts,48);
-let EG={a:'#ff7b30',b:'#ffb055',c:'#ffe6b0',s1:'#ffd23d',s2:'#ff4a1c'};
-function drawEgg(c,w,h,cracks){const g=c.createLinearGradient(0,h,0,0);g.addColorStop(0,EG.a);g.addColorStop(.5,EG.b);g.addColorStop(1,EG.c);c.fillStyle=g;c.fillRect(0,0,w,h);
- const r=seeded(7);for(let i=0;i<26;i++){const x=r()*w,y=h*.12+r()*h*.8,s=8+r()*20,col=r()<.5?EG.s1:EG.s2;for(const ox of[-w,0,w]){c.fillStyle=col;c.beginPath();c.ellipse(x+ox,y,s*1.4,s,0,0,7);c.fill();c.fillStyle='rgba(255,255,255,.25)';c.beginPath();c.ellipse(x+ox-s*.3,y-s*.3,s*.5,s*.3,0,0,7);c.fill()}}
- c.fillStyle='rgba(255,240,200,.5)';for(let x=0;x<w;x+=64){c.beginPath();c.moveTo(x,h*.55);for(let k=0;k<=8;k++)c.lineTo(x+k*8,h*.55+(k%2?-10:10));c.lineTo(x+64,h*.62);c.lineTo(x,h*.62);c.fill()}}
+let EG={a:'#ff7b30',b:'#ffb055',c:'#ffe6b0',s1:'#ffd23d',s2:'#ff4a1c',pat:'flame',pc:'#ffd23d',rare:0,seed:0};
+function drawEgg(c,w,h){const E=EG,r=seeded(7+(E.seed||0));
+ const g=c.createLinearGradient(0,h,0,0);g.addColorStop(0,mixHex(E.a,'#1a0a2a',.35));g.addColorStop(.45,E.a);g.addColorStop(1,mixHex(E.b,'#ffffff',.25));c.fillStyle=g;c.fillRect(0,0,w,h);
+ for(let i=0;i<60;i++){const x=r()*w,y=r()*h,q=10+r()*26,gg=c.createRadialGradient(x,y,0,x,y,q);gg.addColorStop(0,r()<.5?'rgba(255,255,255,.16)':'rgba(0,0,0,.08)');gg.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=gg;c.fillRect(x-q,y-q,q*2,q*2)}
+ if(E.pat&&E.pc){const pc=document.createElement('canvas');pc.width=w;pc.height=h;paint(pc.getContext('2d'),w,h,E.pat,E.pc);c.globalAlpha=.6;c.drawImage(pc,0,0);c.globalAlpha=1}
+ for(let i=0;i<14;i++){const x=r()*w,y=h*.18+r()*h*.66,sz=7+r()*14,col=r()<.5?E.s1:E.s2;for(const ox of[-w,0,w]){c.fillStyle='rgba(0,0,0,.18)';c.beginPath();c.ellipse(x+ox+1.5,y+2,sz*1.4,sz,0,0,7);c.fill();c.fillStyle=col;c.beginPath();c.ellipse(x+ox,y,sz*1.4,sz,0,0,7);c.fill();c.fillStyle='rgba(255,255,255,.38)';c.beginPath();c.ellipse(x+ox-sz*.35,y-sz*.35,sz*.55,sz*.3,0,0,7);c.fill()}}
+ const by=h*.62;c.fillStyle=E.s2;c.globalAlpha=.9;c.fillRect(0,by-9,w,18);c.globalAlpha=1;c.fillStyle='rgba(0,0,0,.2)';c.fillRect(0,by+9,w,3);
+ c.strokeStyle=E.s1;c.lineWidth=4;c.lineJoin='round';c.beginPath();for(let x=0,k=0;x<=w;x+=16,k++)c.lineTo(x,by+(k%2?-5:5));c.stroke();
+ c.fillStyle='rgba(255,255,255,.9)';for(let x=8;x<w;x+=32){c.beginPath();c.arc(x,by-14,2.6,0,7);c.fill();c.beginPath();c.arc(x+16,by+15,2.6,0,7);c.fill()}
+ c.fillStyle=E.s1;c.globalAlpha=.75;for(let x=0;x<w;x+=32){c.beginPath();c.moveTo(x,h*.22);c.lineTo(x+16,h*.13);c.lineTo(x+32,h*.22);c.closePath();c.fill()}c.globalAlpha=1;
+ if(E.rare){for(let i=0;i<(E.rare>1?44:26);i++){const x=r()*w,y=r()*h,q=3+r()*6;c.fillStyle=E.rare>1?'hsl('+(r()*360|0)+',100%,80%)':(r()<.5?'#ffffff':'#ffe14d');c.beginPath();c.moveTo(x,y-q);c.lineTo(x+q*.28,y-q*.28);c.lineTo(x+q,y);c.lineTo(x+q*.28,y+q*.28);c.lineTo(x,y+q);c.lineTo(x-q*.28,y+q*.28);c.lineTo(x-q,y);c.lineTo(x-q*.28,y-q*.28);c.closePath();c.fill()}}
+ if(E.rare>1){const rg=c.createLinearGradient(0,0,w,0);['#ff5a87','#ffb03a','#ffe14d','#5fd45a','#3fc0ff','#b48cff','#ff5a87'].forEach((col,i,a)=>rg.addColorStop(i/(a.length-1),col));c.globalAlpha=.26;c.fillStyle=rg;c.fillRect(0,0,w,h);c.globalAlpha=1}}
+const shellBump=tex(256,128,(c,w,h)=>{c.fillStyle='#808080';c.fillRect(0,0,w,h);const r=seeded(31);for(let i=0;i<800;i++){const x=r()*w,y=r()*h,q=.8+r()*2.6;c.fillStyle=r()<.5?'#a0a0a0':'#626262';c.beginPath();c.arc(x,y,q,0,7);c.fill()}});
+const shellMat=o=>new THREE.MeshPhysicalMaterial(Object.assign({roughness:.3,clearcoat:.85,clearcoatRoughness:.18,bumpMap:shellBump,bumpScale:.012},o));
 const eggTex=srgb(tex(512,256,(c,w,h)=>drawEgg(c,w,h)));
 const nest=new THREE.Group();nest.userData.pick='egg';nest.position.set(NEST.x,.55,NEST.z);scene.add(nest);picks.push(nest);
 {const t=mesh(new THREE.TorusGeometry(1.3,.52,10,30),M.straw,true,true);t.rotation.x=Math.PI/2;t.scale.z=.65;t.position.y=.3;nest.add(t);
  const tw=new THREE.InstancedMesh(new THREE.CylinderGeometry(.035,.035,1.3,5),M.straw2,70),dm=new THREE.Object3D();for(let i=0;i<70;i++){const a=i/70*Math.PI*2+rnd(-.1,.1),r=1.3+rnd(-.35,.45);dm.position.set(Math.cos(a)*r,.3+rnd(-.1,.3),Math.sin(a)*r);dm.rotation.set(rnd(-.5,.5)+Math.PI/2,0,0);dm.rotateOnWorldAxis(V3(0,1,0),-a);dm.updateMatrix();tw.setMatrixAt(i,dm.matrix)}tw.castShadow=true;nest.add(tw);
  const inn=mesh(new THREE.CircleGeometry(1.05,24),M.strawIn,false,true);inn.rotation.x=-Math.PI/2;inn.position.y=.3;nest.add(inn)}
-const eggM=new THREE.MeshStandardMaterial({map:eggTex,roughness:.35,emissive:'#ff8a2a',emissiveIntensity:.08});
+const eggM=shellMat({map:eggTex,emissive:'#ff8a2a',emissiveIntensity:.08});
 const nestEgg=mesh(eggGeo,eggM);nestEgg.scale.setScalar(.62);nestEgg.position.y=.3+1.15*.62;nest.add(nestEgg);
 const shellCup=mesh(new THREE.SphereGeometry(1,24,12,0,Math.PI*2,Math.PI*.55,Math.PI*.45),new THREE.MeshStandardMaterial({map:eggTex,roughness:.4,side:THREE.DoubleSide}));shellCup.scale.set(.53,.7,.53);shellCup.position.y=1.0;shellCup.rotation.z=.2;nest.add(shellCup);
 const nestGlow=sprite(glowTex,4.5,true);nestGlow.position.y=1.1;nest.add(nestGlow);
@@ -730,7 +745,7 @@ const crystals=[];['#8fd8ff','#c49bff','#ff9ad5','#8fffd0','#ffe07a','#8fd8ff'].
 const dust=(()=>{const g=new THREE.BufferGeometry(),n=320,a=new Float32Array(n*3);for(let i=0;i<n;i++){a[i*3]=rnd(-14,14);a[i*3+1]=rnd(0,12);a[i*3+2]=rnd(-14,6)}g.setAttribute('position',new THREE.BufferAttribute(a,3));const p=new THREE.Points(g,new THREE.PointsMaterial({size:.09,color:'#ffe9a8',transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false}));s2.add(p);return p})();
 const egg2Tex=srgb(tex(512,256,(c,w,h)=>drawEgg(c,w,h)));
 const crackTex=tex(512,256,(c,w,h)=>{c.fillStyle='#000';c.fillRect(0,0,w,h)});
-const egg2M=new THREE.MeshStandardMaterial({map:egg2Tex,emissiveMap:crackTex,emissive:'#ffd27a',emissiveIntensity:2.2,roughness:.35});
+const egg2M=shellMat({map:egg2Tex,emissiveMap:crackTex,emissive:'#ffd27a',emissiveIntensity:2.2});
 const egg2=mesh(eggGeo,egg2M);egg2.scale.setScalar(1.35);egg2.position.y=.7+1.15*1.35;s2.add(egg2);
 const CRACKS=[[[0,.5],[.06,.44],[.11,.55],[.17,.46],[.23,.56],[.3,.45],[.36,.52]],[[.34,.5],[.4,.57],[.47,.45],[.53,.55],[.6,.47],[.68,.56],[.75,.48],[.82,.54]],[[.8,.52],[.86,.45],[.92,.55],[1,.5]],[[.12,.53],[.14,.66],[.1,.74]],[[.5,.47],[.52,.34],[.47,.27]],[[.62,.53],[.66,.68],[.71,.76]],[[.25,.48],[.27,.36],[.22,.28]]];
 function drawCracks(n){const c=egg2Tex.userData.c,cc=crackTex.userData.c,w=512,h=256;drawEgg(c,w,h);cc.fillStyle='#000';cc.fillRect(0,0,w,h);
@@ -856,16 +871,21 @@ function setupArena(kind,glow){const A=DECO[kind]||DECO.leaf;s4.background.set(A
 /* ---------- dragon pictures for the Dragons tab ---------- */
 const thumbs={},tq=[];let tbusy=false,TR=null;
 const BLANK='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
-function renderThumb(id){if(!TR){const cv=document.createElement('canvas');const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(256,256,false);r.outputEncoding=THREE.sRGBEncoding;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1;r.setClearColor(0x000000,0);
+function initTR(){if(TR)return;const cv=document.createElement('canvas');const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(256,256,false);r.outputEncoding=THREE.sRGBEncoding;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1;r.setClearColor(0x000000,0);
   const s=new THREE.Scene();s.add(new THREE.HemisphereLight('#ffffff','#5a4a7a',.55));const k=new THREE.DirectionalLight('#fff4e0',1.25);k.position.set(3,6,5);s.add(k);const b=new THREE.DirectionalLight('#9fd8ff',.7);b.position.set(-4,3,-4);s.add(b);
   const c=new THREE.PerspectiveCamera(30,1,.1,60);c.position.set(3.6,3.4,7.2);c.lookAt(-.1,1.75,-.3);TR={r,s,c}}
+const EGPRE={common:{a:'#3fae45',b:'#c8f5b0',s1:'#ffffff',s2:'#1d7a2e',pat:'spots',pc:'#1d5e25',rare:0,seed:1},mix:{a:'#3fb8e0',b:'#ffb8de',s1:'#ffe14d',s2:'#b48cff',pat:'candy',pc:'#ffffff',rare:0,seed:2},rare:{a:'#7d3fd8',b:'#d9c6ff',s1:'#ffd23d',s2:'#4a1fa0',pat:'glow',pc:'#fff3b0',rare:1,seed:3},epic:{a:'#ff5a1a',b:'#ffe08a',s1:'#ffe14d',s2:'#a01a00',pat:'flame',pc:'#ffd23d',rare:1,seed:4}};
+function eggPalFor(id){const S=SP[id]||SP.fire,P=S.pal;return{a:P.base,b:P.light,c:P.bellyL,s1:P.spine,s2:P.m1,pat:S.shape.pat||'',pc:P.patC||'',rare:S.leg||S.stars>=5?2:S.stars>=4?1:0,seed:hashStr(S.id)%97}}
+function renderEggThumb(key){initTR();const E=key.startsWith('sp:')?eggPalFor(key.slice(3)):EGPRE[key]||EGPRE.common,keep=EG;EG=E;const t=srgb(tex(512,256,(c,w,h)=>drawEgg(c,w,h)));EG=keep;const m=shellMat({map:t}),e=new THREE.Mesh(eggGeo,m);e.rotation.set(.12,.7,-.1);TR.s.add(e);
+ TR.c.position.set(0,.3,4.75);TR.c.lookAt(0,0,0);TR.c.near=.5;TR.c.far=20;TR.c.updateProjectionMatrix();TR.r.render(TR.s,TR.c);const url=TR.r.domElement.toDataURL('image/png');TR.s.remove(e);m.dispose();t.dispose();return url}
+function renderThumb(id){initTR();
  const D=makeDragon(SP[id]);D.lock=true;D.setLevel(6,true);D.root.scale.setScalar(1);D.root.rotation.y=-.35;D.update(1,1,{open:.75,look:.35});TR.s.add(D.root);D.root.updateMatrixWorld(true);
  const bx=new THREE.Box3();D.root.traverse(o=>{if(o.isMesh&&o.visible){o.geometry.computeBoundingBox();const bb=o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld);bx.union(bb)}});const ctr=bx.getCenter(new THREE.Vector3()),sz=bx.getSize(new THREE.Vector3()),rad=sz.length()*.5,dir=V3(3.6,3.0,7.2).normalize();let dist=rad/Math.sin(THREE.MathUtils.degToRad(TR.c.fov/2))*.78;TR.c.position.copy(ctr).addScaledVector(dir,dist);TR.c.lookAt(ctr);TR.c.near=dist*.1;TR.c.far=dist*3;TR.c.updateProjectionMatrix();
  const pts=[];D.root.traverse(o=>{if(o.isMesh&&o.visible){const pa=o.geometry.attributes.position,st=Math.max(1,pa.count/300|0);for(let q=0;q<pa.count;q+=st)pts.push(new THREE.Vector3().fromBufferAttribute(pa,q).applyMatrix4(o.matrixWorld))}});
  for(let it=0;it<3;it++){TR.c.updateMatrixWorld(true);let mx=0,mnx=9,mxx=-9,mny=9,mxy=-9;const v=new THREE.Vector3();for(const q of pts){v.copy(q).project(TR.c);mnx=Math.min(mnx,v.x);mxx=Math.max(mxx,v.x);mny=Math.min(mny,v.y);mxy=Math.max(mxy,v.y)}
   const cx=(mnx+mxx)/2,cy=(mny+mxy)/2;mx=Math.max(mxx-mnx,mxy-mny)/2;const right=new THREE.Vector3().setFromMatrixColumn(TR.c.matrixWorld,0),up=new THREE.Vector3().setFromMatrixColumn(TR.c.matrixWorld,1),half=Math.tan(THREE.MathUtils.degToRad(TR.c.fov/2))*dist;ctr.addScaledVector(right,cx*half).addScaledVector(up,cy*half);dist*=mx/.86;TR.c.position.copy(ctr).addScaledVector(dir,dist);TR.c.lookAt(ctr);TR.c.near=dist*.1;TR.c.far=dist*3;TR.c.updateProjectionMatrix()}TR.r.render(TR.s,TR.c);const url=TR.r.domElement.toDataURL('image/png');TR.s.remove(D.root);disposeD(D);return url}
 function queueThumbs(){document.querySelectorAll('img[data-thumb]').forEach(im=>{const id=im.dataset.thumb;if(!thumbs[id]&&!tq.includes(id))tq.push(id)});pumpThumbs()}
-function pumpThumbs(){if(tbusy||!tq.length)return;tbusy=true;setTimeout(()=>{const id=tq.shift();try{thumbs[id]=renderThumb(id)}catch(e){console.error(e);thumbs[id]=BLANK}document.querySelectorAll('img[data-thumb]').forEach(im=>{if(im.dataset.thumb===id)im.src=thumbs[id]});tbusy=false;pumpThumbs()},20)}
+function pumpThumbs(){if(tbusy||!tq.length)return;tbusy=true;setTimeout(()=>{const id=tq.shift();try{thumbs[id]=id.startsWith('egg:')?renderEggThumb(id.slice(4)):renderThumb(id)}catch(e){console.error(e);thumbs[id]=BLANK}document.querySelectorAll('img[data-thumb]').forEach(im=>{if(im.dataset.thumb===id)im.src=thumbs[id]});tbusy=false;pumpThumbs()},20)}
 
 /* ---------- dragons living on the island ---------- */
 function blockedD(x,z){return OBST.some(o=>Math.hypot(x-o[0],z-o[1])<o[2]+.35)||(x>1.9&&x<12.1&&z>-.5&&z<8.5)||Math.hypot(x-NEST.x,z-NEST.z)<2.4||Math.hypot(x-POND.x,z-POND.z)<3.2||Math.hypot(x-CAVE.x,z-CAVE.z)<4.5||Math.hypot(x,z)/islR(Math.atan2(z,x))>.72}
@@ -914,7 +934,7 @@ function mapFit(){const a=(canvas.clientWidth||innerWidth)/Math.max(1,canvas.cli
 
 /* ---------- resize ---------- */
 let onResizeHook=null;
-function resize(){const w=canvas.clientWidth||innerWidth,h=canvas.clientHeight||innerHeight,a=w/h;rend.setSize(w,h,false);for(const c of[cam,cam2,cam3,cam4]){c.aspect=a;c.updateProjectionMatrix()}
+function resize(){const w=canvas.clientWidth||innerWidth,h=canvas.clientHeight||innerHeight,a=w/h;const mx=PRMAX();if(PR>mx){PR=mx;rend.setPixelRatio(PR)}rend.setSize(w,h,false);for(const c of[cam,cam2,cam3,cam4]){c.aspect=a;c.updateProjectionMatrix()}
  const short=a>=.8&&h<520;const sh2=a>=.8&&h<700;cam2.position.set(0,a<.8?4:sh2?2.8:3.3,a<.8?13:sh2?13.5:9.2);cam2.lookAt(0,a<.8?1.7:sh2?(h<520?1.1:1.3):1.55,0);cam4.position.set(0,a<.8?9.5:short?3:3.4,a<.8?23:short?13.5:11.5);cam4.lookAt(0,a<.8?.6:short?1.9:1.4,a<.8?-.6:0);if(onResizeHook)onResizeHook()}
 new ResizeObserver(resize).observe(canvas);resize();
 
@@ -979,8 +999,8 @@ let tabT='mine',breedSel=[],bookStars=0,bookEl='',bookPage=0;const PER=60;const 
 function openTab(t){if(!G.hatched){setMsg('Hatch your egg first');sfx('no');return}if(t)tabT=t;$('#tab').hidden=false;$('#dock').hidden=true;$('#cambtn').hidden=true;$('#walkbtn').hidden=true;$('#mapbtn').hidden=true;tsay('');renderTab();sfx('pop');$('#tab').scrollTop=0}
 function closeTab(){$('#tab').hidden=true;$('#sheet').hidden=true;if(VIEW==='island'&&!H&&!WK.on){$('#dock').hidden=false;$('#cambtn').hidden=false;$('#walkbtn').hidden=!G.hatched;$('#mapbtn').hidden=false;nextHint()}}
 function cardHTML(sp,o){return `<button class="dc r${sp.stars}${o.unk?' unk':''}" ${o.id?`data-id="${o.id}"`:`data-sp="${sp.id}"`}>${o.tag?`<span class="tag">${esc(o.tag)}</span>`:''}${o.unk?'<span class="ph">?</span>':`<img alt="" data-thumb="${sp.id}" src="${thumbs[sp.id]||BLANK}">`}<b>${esc(o.title)}</b><span class="st" aria-label="${sp.stars} stars">${starStr(sp.stars)}</span><small>${esc(o.sub)}</small></button>`}
-function eggsHTML(){let h='<div class="shop">'+Object.entries(EGGS).map(([k,e])=>`<div class="ecard"><div class="eggpic" style="background:radial-gradient(circle at 35% 30%,${e.bg})"></div><b>${e.name}</b><small>${e.note}</small><button class="buy" data-egg="${k}">${e.cost} coins</button></div>`).join('')+'</div>';
- if(G.eggs.length)h+='<h3 class="sec">Your eggs</h3><div class="shop">'+G.eggs.map((id,i)=>{const P=SP[id].pal;return `<div class="ecard"><div class="eggpic" style="background:radial-gradient(circle at 35% 30%,#fff,${P.light} 40%,${P.base})"></div><b>Mystery egg</b><small>What will hatch?</small><button class="buy" data-hatch="${i}">Hatch it</button></div>`}).join('')+'</div>';
+function eggsHTML(){let h='<div class="shop">'+Object.entries(EGGS).map(([k,e])=>`<div class="ecard"><img class="eggimg" alt="" data-thumb="egg:${k}" src="${thumbs['egg:'+k]||BLANK}"><b>${e.name}</b><small>${e.note}</small><button class="buy" data-egg="${k}">${e.cost} coins</button></div>`).join('')+'</div>';
+ if(G.eggs.length)h+='<h3 class="sec">Your eggs</h3><div class="shop">'+G.eggs.map((id,i)=>{const P=SP[id].pal;return `<div class="ecard"><img class="eggimg" alt="" data-thumb="egg:sp:${id}" src="${thumbs['egg:sp:'+id]||BLANK}"><b>Mystery egg</b><small>What will hatch?</small><button class="buy" data-hatch="${i}">Hatch it</button></div>`}).join('')+'</div>';
  h+='<h3 class="sec">Breed two dragons</h3><p class="sub">Pick two dragons at level 2 or more. The baby mixes their elements, and there is a tiny chance of a 5-star.</p>';
  if(G.dragons.length<2)h+='<p class="sub">You need two dragons first. Buy an egg or win fights.</p>';
  else h+='<div class="pick">'+G.dragons.map(d=>{const sp=spOf(d);return `<button class="pk r${sp.stars}${breedSel.includes(d.id)?' on':''}" data-bid="${d.id}"><img alt="" data-thumb="${sp.id}" src="${thumbs[sp.id]||BLANK}"><b>${esc(d.name)}</b><small>Lv ${d.lv}</small></button>`}).join('')+'</div><button class="go" id="breedgo">Breed for 200 coins</button>';
@@ -1123,12 +1143,11 @@ function updBattle(dt,t){const b=B;if(!b)return;const a=b.anim,u=a?clamp((t-a.t0
 /* ---------- hatching ---------- */
 let H=null;
 function hatchFromTab(i){$('#tab').hidden=true;$('#sheet').hidden=true;startHatch(i,true)}
-function startHatch(i,fromTab){const nest=i==='nest',sp=nest?'fire':G.eggs[i];if(!sp){if(fromTab)openTab();return}const P=SP[sp].pal;EG={a:P.base,b:P.light,c:P.bellyL,s1:P.spine,s2:P.m1};
+function startHatch(i,fromTab){const nest=i==='nest',sp=nest?'fire':G.eggs[i];if(!sp){if(fromTab)openTab();return}EG=eggPalFor(sp);
  H={ph:'tap',taps:0,kick:-9,sp,egg:nest?-1:i,nest,fromTab:!!fromTab};drawCracks(0);egg2.visible=true;shards.forEach(s=>s.m.visible=false);conf.visible=false;
- $('#hatchui').hidden=false;$('#hatchui').classList.remove('leg');$('#hst').textContent='';$('#hgo').hidden=true;$('#hh').textContent='Tap the egg!';$('#hp').textContent='Tap it three times to crack it open';
+ $('#hatchui').hidden=false;$('#hatchui').classList.remove('leg');$('#hst').textContent='';$('#hgo').hidden=true;$('#hh').textContent='Tap the egg!';$('#hp').textContent='Tap it to crack it open';
  $('#dock').hidden=true;$('#hud').hidden=true;$('#mapbtn').hidden=true;$('#cambtn').hidden=true;$('#walkbtn').hidden=true;$('#walkui').hidden=true;$('#card').hidden=true;setMsg('');flash(500);sfx('pop')}
-function hatchTap(){if(!H||H.ph!=='tap')return;H.taps++;H.kick=clock;drawCracks(H.taps);sfx('crack');
- if(H.taps>=3){burst();return}$('#hh').textContent=H.taps===1?'It’s moving!':'Almost out!';$('#hp').textContent=H.taps===1?'Keep tapping':'One more tap'}
+function hatchTap(){if(!H||H.ph!=='tap')return;H.ph='crack';H.taps=3;H.kick=clock;drawCracks(3);sfx('crack');$('#hh').textContent='Here it comes!';$('#hp').textContent='';const h=H;setTimeout(()=>{if(H===h&&h.ph==='crack')burst()},450)}
 function burst(){H.ph='burst';H.bt=clock;egg2.visible=false;flash(800);sfx('hatch');
  const c0=V3(0,egg2.position.y,0);shards.forEach(s=>{s.m.visible=true;s.m.position.copy(c0).addScaledVector(s.dir,.3);s.m.rotation.set(0,0,0);s.v.copy(s.dir).multiplyScalar(rnd(3,6.5)).add(V3(0,rnd(2,5),0));s.w.set(rnd(-6,6),rnd(-6,6),rnd(-6,6))});
  conf.visible=true;cst.forEach(c=>{c.p.set(rnd(-.5,.5),egg2.position.y,rnd(-.5,.5));c.v.set(rnd(-6,6),rnd(5,11),rnd(-5,4));c.r.set(rnd(0,6),rnd(0,6),rnd(0,6));c.w.set(rnd(-8,8),rnd(-8,8),rnd(-8,8))});
@@ -1228,15 +1247,17 @@ $('#cvisit').addEventListener('click',()=>{if(cardI<0)return;audio();const i=car
 
 /* ---------- initial state ---------- */
 if(G.hatched){nestEgg.visible=false;nestBub.visible=false;nestGlow.visible=false;nestLight.intensity=0;shellCup.visible=true;syncPets()}else shellCup.visible=false;
-setView('island');setFollow(false);if(!G.hatched){camS.goal={dist:baseDist()*(innerWidth<innerHeight?.42:.55),tx:NEST.x,ty:.5,tz:NEST.z};camS.dist=camS.goal.dist*1.6}hud();nextHint();
+setView('island');setFollow(false);if(!G.hatched){camS.goal={dist:baseDist()*(innerWidth<innerHeight?.4:.42),tx:NEST.x,ty:.5,tz:NEST.z};camS.dist=camS.goal.dist*1.6}hud();nextHint();
 
 /* ---------- loop ---------- */
 let clock=0,last=performance.now(),loaded=false;
 const elastic=x=>x<=0?0:x>=1?1:Math.pow(2,-10*x)*Math.sin((x*10-.75)*2.094)+1;
-function frame(ms){requestAnimationFrame(frame);const dt=Math.min(.05,(ms-last)/1000);last=ms;clock+=dt;const t=clock;
+function quality(raw){if(document.hidden||!$('#tab').hidden||raw>250||raw<=0)return;QA.n++;QA.s+=raw;if(QA.s<2500)return;const fps=QA.n*1000/QA.s,mx=PRMAX();QA.n=0;QA.s=0;
+ if(fps<40&&PR>PRMIN){PR=Math.max(PRMIN,PR-.25);rend.setPixelRatio(PR);resize();QA.good=0}else if(fps>56&&PR<mx){if(++QA.good>=3){PR=Math.min(mx,PR+.25);rend.setPixelRatio(PR);resize();QA.good=0}}else QA.good=0}
+function frame(ms){requestAnimationFrame(frame);quality(ms-last);const dt=Math.min(.05,(ms-last)/1000);last=ms;clock+=dt;const t=clock;
  if(H){const HD=H.D;
   rays.rotation.z=t*.12;dust.rotation.y=t*.05;crystals.forEach((c,i)=>{const a=c.a+t*.35;c.m.position.set(Math.cos(a)*4.2,2.2+Math.sin(t*1.3+i)*.5,Math.sin(a)*2.6-1);c.m.rotation.y=t*1.5});
-  if(H.ph==='tap'){const k=Math.exp(-(t-H.kick)*4);egg2.rotation.z=Math.sin(t*22)*(.03+H.taps*.025+k*.25);egg2.rotation.x=Math.sin(t*17)*k*.1;egg2.position.y=.7+1.15*1.35+Math.abs(Math.sin(t*22))*k*.15;eggLight.intensity=1.2+H.taps*.8+Math.sin(t*6)*.3;egg2M.emissiveIntensity=2.2+Math.sin(t*8)*.6}
+  if(H.ph==='tap'||H.ph==='crack'){const k=Math.exp(-(t-H.kick)*4);egg2.rotation.z=Math.sin(t*22)*(.03+H.taps*.025+k*.25);egg2.rotation.x=Math.sin(t*17)*k*.1;egg2.position.y=.7+1.15*1.35+Math.abs(Math.sin(t*22))*k*.15;eggLight.intensity=1.2+H.taps*.8+Math.sin(t*6)*.3;egg2M.emissiveIntensity=2.2+Math.sin(t*8)*.6}
   else if(HD){const u=(t-H.bt);eggLight.intensity=lerp(eggLight.intensity,1,dt*2);HD.root.scale.setScalar(.74*HD.sizeK*elastic(clamp(u/1.1,0,1)));
    shards.forEach(s=>{if(!s.m.visible)return;s.v.y-=dt*14;s.m.position.addScaledVector(s.v,dt);s.m.rotation.x+=s.w.x*dt;s.m.rotation.y+=s.w.y*dt;s.m.rotation.z+=s.w.z*dt;if(s.m.position.y<.78){s.m.position.y=.78;s.v.y*=-.3;s.v.x*=.6;s.v.z*=.6;s.w.multiplyScalar(.5)}if(Math.hypot(s.m.position.x,s.m.position.z)>2.5&&s.m.position.y<.8){s.m.position.y-=dt*2;if(s.m.position.y<-2)s.m.visible=false}});
    if(conf.visible){cst.forEach((c,i)=>{c.v.y-=dt*9;c.v.multiplyScalar(1-dt*1.5);c.p.addScaledVector(c.v,dt);c.r.x+=c.w.x*dt;c.r.y+=c.w.y*dt;dmo.position.copy(c.p);dmo.rotation.copy(c.r);dmo.scale.setScalar(1);dmo.updateMatrix();conf.setMatrixAt(i,dmo.matrix)});conf.instanceMatrix.needsUpdate=true;if(u>5)conf.visible=false}
