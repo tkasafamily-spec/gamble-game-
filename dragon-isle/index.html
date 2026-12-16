@@ -145,6 +145,7 @@ h3.sec{font-size:23px;margin:24px 0 4px}p.sub{margin:0 0 12px;opacity:.88;font-s
 [hidden]{display:none!important}
 @media(max-width:520px){.b{width:62px;min-height:66px;font-size:13px}.b svg{width:26px;height:26px}#dock{gap:5px;padding:6px}.chip{font-size:17px;height:40px;padding-right:12px}.chip svg{width:28px;height:28px}#lvbar{width:44px}#hud{gap:6px}}
 @media(max-width:380px){.b{width:56px}#lvtxt small{display:none}}
+@media(max-width:360px){.chip{font-size:15px;height:36px;padding-right:10px;gap:4px}.chip svg{width:24px;height:24px}#hud{gap:5px;padding-left:10px;padding-right:10px}.ctt b{font-size:19px}#card{padding:10px 12px 12px}#card dl{font-size:15px}}
 </style>
 
 <div id="app">
@@ -866,7 +867,7 @@ function queueThumbs(){document.querySelectorAll('img[data-thumb]').forEach(im=>
 function pumpThumbs(){if(tbusy||!tq.length)return;tbusy=true;setTimeout(()=>{const id=tq.shift();try{thumbs[id]=renderThumb(id)}catch(e){console.error(e);thumbs[id]=BLANK}document.querySelectorAll('img[data-thumb]').forEach(im=>{if(im.dataset.thumb===id)im.src=thumbs[id]});tbusy=false;pumpThumbs()},20)}
 
 /* ---------- dragons living on the island ---------- */
-function blockedD(x,z){return OBST.some(o=>Math.hypot(x-o[0],z-o[1])<o[2]+.35)||(x>2.4&&x<11.6&&z>0&&z<8)||Math.hypot(x-NEST.x,z-NEST.z)<2.4||Math.hypot(x-POND.x,z-POND.z)<3.2||Math.hypot(x-CAVE.x,z-CAVE.z)<4.5||Math.hypot(x,z)/islR(Math.atan2(z,x))>.72}
+function blockedD(x,z){return OBST.some(o=>Math.hypot(x-o[0],z-o[1])<o[2]+.35)||(x>1.9&&x<12.1&&z>-.5&&z<8.5)||Math.hypot(x-NEST.x,z-NEST.z)<2.4||Math.hypot(x-POND.x,z-POND.z)<3.2||Math.hypot(x-CAVE.x,z-CAVE.z)<4.5||Math.hypot(x,z)/islR(Math.atan2(z,x))>.72}
 function freeSpot(){for(let k=0;k<60;k++){const a=rnd(0,6.28),r=Math.sqrt(Math.random())*14,x=-2+Math.cos(a)*r,z=3+Math.sin(a)*r;if(!blockedD(x,z))return[x,z]}return[-3,4.5]}
 function clearPath(x0,z0,x1,z1){const n=Math.max(4,Math.ceil(Math.hypot(x1-x0,z1-z0)/.7));for(let k=1;k<=n;k++){const t=k/n;if(blockedD(lerp(x0,x1,t),lerp(z0,z1,t)))return false}return true}
 function pickTarget(st,far){for(let k=0;k<40;k++){const a=rnd(0,6.28),r=Math.sqrt(Math.random())*(far?19:12);const x=(far?0:st.x)+Math.cos(a)*r,z=(far?0:st.z)+Math.sin(a)*r;if(!blockedD(x,z)&&(far||clearPath(st.x,st.z,x,z))){st.tx=x;st.tz=z;return true}}if(!far){pickTarget(st,true);st.fly=true;return false}st.tx=-3;st.tz=4.5;return false}
@@ -890,9 +891,11 @@ function updPet(p,dt,t){const st=p.st,D=p.D,isA=p.id===G.active;
  const sc=D.cur,sp=(st.fly?6.5:1.8)*(.6+sc*.6);st.spd=lerp(st.spd,moving?sp:0,Math.min(1,dt*3));
  const py=st.yaw;if(moving)st.yaw=angLerp(st.yaw,Math.atan2(dx,dz),Math.min(1,dt*(st.fly?2.2:4)));
  const dyaw=((st.yaw-py+Math.PI*3)%(Math.PI*2))-Math.PI;st.turn=lerp(st.turn,dyaw/Math.max(dt,.001),Math.min(1,dt*5));
- st.x+=Math.sin(st.yaw)*st.spd*dt;st.z+=Math.cos(st.yaw)*st.spd*dt;
+ {const nx=st.x+Math.sin(st.yaw)*st.spd*dt,nz=st.z+Math.cos(st.yaw)*st.spd*dt;if(st.alt>.6||!blockedD(nx,nz)||blockedD(st.x,st.z)){st.x=nx;st.z=nz;st.blockT=0}
+  else if(!blockedD(nx,st.z))st.x=nx;else if(!blockedD(st.x,nz))st.z=nz;else{st.blockT=(st.blockT||0)+dt;if(st.blockT>.6){st.blockT=0;pickTarget(st,false)}}}
  const altT=st.fly&&(d>1.2||st.show>0)?5+sc*2.5:0;st.alt=lerp(st.alt,altT,Math.min(1,dt*1.3));
  for(const q of pets){if(q===p)continue;const ex=st.x-q.st.x,ez=st.z-q.st.z,dd=Math.hypot(ex,ez),mn=(D.cur+q.D.cur)*2.2;if(dd>.001&&dd<mn&&st.alt<1&&q.st.alt<1){const push=(mn-dd)*Math.min(1,dt*3),nx=st.x+ex/dd*push,nz=st.z+ez/dd*push;if(!blockedD(nx,nz)){st.x=nx;st.z=nz}}}
+ if(WK.on&&st.alt<1){const ex=st.x-WK.x,ez=st.z-WK.z,dd=Math.hypot(ex,ez),mn=D.cur*2.2+.4;if(dd>.001&&dd<mn){const nx=st.x+ex/dd*(mn-dd)*Math.min(1,dt*4),nz=st.z+ez/dd*(mn-dd)*Math.min(1,dt*4);if(!blockedD(nx,nz)){st.x=nx;st.z=nz}}}
  const gy=Math.max(ground(st.x,st.z),.15);D.root.position.set(st.x,gy+st.alt,st.z);D.root.rotation.y=st.yaw;
  const fa=clamp(st.alt/2.5,0,1),flying=fa>.3,str=st.stretch>0?Math.sin(clamp(st.stretch/1.4,0,1)*Math.PI)*.9:0;
  D.update(dt,t,{walk:flying?0:clamp(st.spd/1.6,0,1),wps:flying?0:st.spd*dt*4.2/Math.max(.3,sc),open:Math.max(fa,st.hop>0?.8:0,str),fly:flying,rate:st.fly?8:4,roar:st.roar>0,hop:st.hop>0?Math.abs(Math.sin(st.hop*9))*.45:0,look:st.roar>0?0:null,turn:st.turn*.5})}
@@ -1023,7 +1026,7 @@ function refreshLabels(){if(!homeIsle)return;drawLabel(homeIsle,'Home','Your mai
 function openMap(c){if(!G.hatched){setMsg('Hatch your egg first, then explore the map');sfx('no');return}ensureMap();refreshLabels();const cx=c?c[0]:0,cz=c?c[1]:0;mapS.goal={dist:mapFit(),tx:cx,tz:cz};mapS.dist=mapS.goal.dist*.5;mapS.tx=cx;mapS.tz=cz;setView('map');flash(450);sfx('whoosh');setMsg('You own '+beatenCount()+' of '+RIVALS.length+' islands. Drag to explore. Islands farther out are harder')}
 function goHome(){setView('island');flash(450);sfx('whoosh');nextHint()}
 let cardI=-1;
-function openCard(i){const r=RIVALS[i],lead=SP[r.team[0].sp],me=act();cardI=i;sfx('pop');const card=$('#card');card.style.setProperty('--c',DECO[r.kind].flag);
+function openCard(i){const r=RIVALS[i],lead=SP[r.team[0].sp],me=act();cardI=i;sfx('pop');setMsg('');const card=$('#card');card.style.setProperty('--c',DECO[r.kind].flag);
  $('#cav').textContent=r.who[0];$('#ct').textContent=(r.boss?'Boss: ':'')+r.isle;$('#cs').textContent=r.who+' · computer player · island '+(r.n+1)+' of '+RIVALS.length;
  $('#card dt').textContent=r.team.length>1?'Dragons':'Dragon';$('#cdn').textContent=r.team.map(m=>SP[m.sp].name+' (Lv '+m.lv+')').join(', ');
  const top=Math.max(...r.team.map(m=>powerOf(m)));$('#cpw').textContent=(r.team.length>1?'Up to ':'')+top+'  ('+me.name+': '+powerOf(me)+')';const rw=reward(r);$('#crw').textContent=rw.c+' coins, '+rw.f+' food'+(rw.egg?' and an egg':'');
@@ -1151,7 +1154,8 @@ function stopWalk(){audio();const wasVisit=VIEW==='visit';WK.on=false;WK.keys={}
 function updWalk(dt,t){const k=WK.keys;let f=(k.w||k.arrowup?1:0)-(k.s||k.arrowdown?1:0)-WK.jy,s=(k.d||k.arrowright?1:0)-(k.a||k.arrowleft?1:0)+WK.jx;const m=Math.hypot(f,s);if(m>1){f/=m;s/=m}
  if(!$('#sheet').hidden){f=0;s=0}
  const sp=4.6*dt,fx=-Math.sin(WK.yaw),fz=-Math.cos(WK.yaw),rx=Math.cos(WK.yaw),rz=-Math.sin(WK.yaw),dx=(fx*f+rx*s)*sp,dz=(fz*f+rz*s)*sp;
- if(dx&&!walkBlocked(WK.x+dx,WK.z))WK.x+=dx;if(dz&&!walkBlocked(WK.x,WK.z+dz))WK.z+=dz;
+ const petHit=(x,z)=>VIEW==='island'&&pets.some(p=>{if(p.st.alt>1)return false;const r=p.D.cur*2.2+.4,d1=Math.hypot(x-p.st.x,z-p.st.z);return d1<r&&d1<Math.hypot(WK.x-p.st.x,WK.z-p.st.z)});
+ if(dx&&!walkBlocked(WK.x+dx,WK.z)&&!petHit(WK.x+dx,WK.z))WK.x+=dx;if(dz&&!walkBlocked(WK.x,WK.z+dz)&&!petHit(WK.x,WK.z+dz))WK.z+=dz;
  const mv=Math.min(1,Math.hypot(f,s));WK.ph+=mv*dt*9;const bob=Math.sin(WK.ph)*.05*mv;
  cam.position.set(WK.x,walkGround(WK.x,WK.z)+1.6+bob,WK.z);cam.rotation.set(WK.pitch,WK.yaw,0,'YXZ');camFov(cam.aspect<1?78:58)}
 function camFov(f){if(cam.fov!==f){cam.fov=f;cam.updateProjectionMatrix()}}
@@ -1223,7 +1227,7 @@ $('#cvisit').addEventListener('click',()=>{if(cardI<0)return;audio();const i=car
 
 /* ---------- initial state ---------- */
 if(G.hatched){nestEgg.visible=false;nestBub.visible=false;nestGlow.visible=false;nestLight.intensity=0;shellCup.visible=true;syncPets()}else shellCup.visible=false;
-setView('island');setFollow(false);hud();nextHint();
+setView('island');setFollow(false);if(!G.hatched){camS.goal={dist:baseDist()*(innerWidth<innerHeight?.42:.55),tx:NEST.x,ty:.5,tz:NEST.z};camS.dist=camS.goal.dist*1.6}hud();nextHint();
 
 /* ---------- loop ---------- */
 let clock=0,last=performance.now(),loaded=false;
